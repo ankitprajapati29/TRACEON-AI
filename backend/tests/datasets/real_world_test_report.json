@@ -1,0 +1,361 @@
+{
+    "dataset": "TRACEON AI Real World Message Dataset",
+    "total_cases": 50,
+    "passed": 21,
+    "failed": 29,
+    "errors": 0,
+    "evaluated_cases": 50,
+    "exact_match_rate": 42.0,
+    "results": [
+        {
+            "id": "RW001",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW002",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW003",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW004",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW005",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW006",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW007",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW008",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW009",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW010",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "genuine"
+        },
+        {
+            "id": "RW011",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW012",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW013",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW014",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW015",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW016",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW017",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW018",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW019",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW020",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "banking_upi_scam"
+        },
+        {
+            "id": "RW021",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW022",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW023",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW024",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW025",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW026",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW027",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW028",
+            "status": "PASS",
+            "expected": "HIGH",
+            "actual": "HIGH",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW029",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW030",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "otp_phishing_scam"
+        },
+        {
+            "id": "RW031",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "employment_lottery_scam"
+        },
+        {
+            "id": "RW032",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "employment_lottery_scam"
+        },
+        {
+            "id": "RW033",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "employment_lottery_scam"
+        },
+        {
+            "id": "RW034",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "employment_lottery_scam"
+        },
+        {
+            "id": "RW035",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "employment_lottery_scam"
+        },
+        {
+            "id": "RW036",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "hinglish_scam"
+        },
+        {
+            "id": "RW037",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "hinglish_scam"
+        },
+        {
+            "id": "RW038",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "hinglish_scam"
+        },
+        {
+            "id": "RW039",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "MEDIUM",
+            "category": "hinglish_scam"
+        },
+        {
+            "id": "RW040",
+            "status": "FAIL",
+            "expected": "HIGH",
+            "actual": "LOW",
+            "category": "hinglish_scam"
+        },
+        {
+            "id": "RW041",
+            "status": "FAIL",
+            "expected": "LOW",
+            "actual": "REVIEW",
+            "category": "discussion_warning"
+        },
+        {
+            "id": "RW042",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "discussion_warning"
+        },
+        {
+            "id": "RW043",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "discussion_warning"
+        },
+        {
+            "id": "RW044",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "discussion_warning"
+        },
+        {
+            "id": "RW045",
+            "status": "FAIL",
+            "expected": "LOW",
+            "actual": "HIGH",
+            "category": "discussion_warning"
+        },
+        {
+            "id": "RW046",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "edge_case"
+        },
+        {
+            "id": "RW047",
+            "status": "FAIL",
+            "expected": "MEDIUM",
+            "actual": "LOW",
+            "category": "edge_case"
+        },
+        {
+            "id": "RW048",
+            "status": "FAIL",
+            "expected": "MEDIUM",
+            "actual": "LOW",
+            "category": "edge_case"
+        },
+        {
+            "id": "RW049",
+            "status": "PASS",
+            "expected": "LOW",
+            "actual": "LOW",
+            "category": "edge_case"
+        },
+        {
+            "id": "RW050",
+            "status": "FAIL",
+            "expected": "MEDIUM",
+            "actual": "LOW",
+            "category": "edge_case"
+        }
+    ]
+}

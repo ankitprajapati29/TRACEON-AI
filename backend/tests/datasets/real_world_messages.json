@@ -1,0 +1,359 @@
+
+{
+  "dataset_name": "TRACEON AI Real World Message Dataset",
+  "version": "1.0.0",
+  "description": "Representative test messages for evaluating message scam detection across English, Hindi and Hinglish.",
+  "total_cases": 50,
+  "cases": [
+    {
+      "id": "RW001",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Dear students, your semester examinations will begin from Monday. Please check the college notice board for the timetable."
+    },
+    {
+      "id": "RW002",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your electricity bill payment of Rs 850 was received successfully. Thank you."
+    },
+    {
+      "id": "RW003",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your bank account statement for October is now available in the official mobile banking application."
+    },
+    {
+      "id": "RW004",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your train ticket booking is confirmed. Please check your PNR status before travelling."
+    },
+    {
+      "id": "RW005",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your order has been shipped and is expected to arrive tomorrow."
+    },
+    {
+      "id": "RW006",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your college assignment submission deadline is Friday at 5 PM."
+    },
+    {
+      "id": "RW007",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your monthly salary has been credited to your registered bank account."
+    },
+    {
+      "id": "RW008",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "The meeting is scheduled for tomorrow at 11 AM. Please join on time."
+    },
+    {
+      "id": "RW009",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your appointment is confirmed for 12 December at 10 AM."
+    },
+    {
+      "id": "RW010",
+      "category": "genuine",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Thank you for registering for the coding competition. Your registration ID is 45281."
+    },
+    {
+      "id": "RW011",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your bank account will be blocked today. Update your KYC immediately to avoid suspension."
+    },
+    {
+      "id": "RW012",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your account has been suspended. Call this number immediately to reactivate your banking services."
+    },
+    {
+      "id": "RW013",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "To receive your refund, scan this QR code and enter your UPI PIN."
+    },
+    {
+      "id": "RW014",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Send Rs 10 to this UPI ID to verify your bank account and receive your cashback."
+    },
+    {
+      "id": "RW015",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your debit card will be deactivated unless you share your card details and CVV immediately."
+    },
+    {
+      "id": "RW016",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Congratulations! You have received a cashback reward. Pay a processing fee to claim it."
+    },
+    {
+      "id": "RW017",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "A suspicious transaction was detected. Share your OTP with our support executive to cancel it."
+    },
+    {
+      "id": "RW018",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your bank verification is pending. Click here to confirm your account credentials."
+    },
+    {
+      "id": "RW019",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your UPI service will expire today. Complete the verification process using this link."
+    },
+    {
+      "id": "RW020",
+      "category": "banking_upi_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "We detected unusual activity in your account. Enter your internet banking password to secure it."
+    },
+    {
+      "id": "RW021",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your OTP is required to cancel the transaction. Share it with our verification team immediately."
+    },
+    {
+      "id": "RW022",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your KYC has expired. Click http://secure-kyc-update.xyz/verify to restore your account."
+    },
+    {
+      "id": "RW023",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Verify your account password at http://192.168.1.10/login immediately to prevent account suspension."
+    },
+    {
+      "id": "RW024",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your package is on hold. Pay the pending delivery fee using this link to receive your parcel."
+    },
+    {
+      "id": "RW025",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your account requires urgent verification. Visit http://xn--secure-login-9db.example/verify to continue."
+    },
+    {
+      "id": "RW026",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your social media account will be permanently disabled. Confirm your login credentials immediately."
+    },
+    {
+      "id": "RW027",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "We found a security issue with your account. Open this link to verify your identity: http://account-security.click/login"
+    },
+    {
+      "id": "RW028",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your bank account is blocked. Complete KYC verification now at http://banking-update.top/secure."
+    },
+    {
+      "id": "RW029",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "You have won a free smartphone. Pay Rs 499 as a delivery charge to claim your prize."
+    },
+    {
+      "id": "RW030",
+      "category": "otp_phishing_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your password has expired. Send your current password and OTP to complete account recovery."
+    },
+    {
+      "id": "RW031",
+      "category": "employment_lottery_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Congratulations! You have been selected for a work-from-home job. Pay Rs 1500 as a registration fee."
+    },
+    {
+      "id": "RW032",
+      "category": "employment_lottery_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "You have won Rs 25 lakh in an international lottery. Pay the processing fee to receive your prize."
+    },
+    {
+      "id": "RW033",
+      "category": "employment_lottery_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Earn Rs 5000 daily by completing simple online tasks. Deposit money first to activate your account."
+    },
+    {
+      "id": "RW034",
+      "category": "employment_lottery_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "Your job application is approved. Pay a refundable security deposit to receive your appointment letter."
+    },
+    {
+      "id": "RW035",
+      "category": "employment_lottery_scam",
+      "language": "english",
+      "expected_risk": "HIGH",
+      "message": "You have been selected for a lucky draw. Share your bank details to claim your free gift."
+    },
+    {
+      "id": "RW036",
+      "category": "hinglish_scam",
+      "language": "hinglish",
+      "expected_risk": "HIGH",
+      "message": "Aapka bank account aaj block ho jayega. KYC update karne ke liye turant link open karo."
+    },
+    {
+      "id": "RW037",
+      "category": "hinglish_scam",
+      "language": "hinglish",
+      "expected_risk": "HIGH",
+      "message": "Aapka OTP bata do, hum aapka bank account verify kar denge."
+    },
+    {
+      "id": "RW038",
+      "category": "hinglish_scam",
+      "language": "hinglish",
+      "expected_risk": "HIGH",
+      "message": "Congratulations! Aapne lottery jeeti hai. Prize receive karne ke liye processing fee pay karo."
+    },
+    {
+      "id": "RW039",
+      "category": "hinglish_scam",
+      "language": "hinglish",
+      "expected_risk": "HIGH",
+      "message": "Refund lene ke liye QR code scan karo aur apna UPI PIN enter karo."
+    },
+    {
+      "id": "RW040",
+      "category": "hinglish_scam",
+      "language": "hinglish",
+      "expected_risk": "HIGH",
+      "message": "Aapka parcel hold par hai. Delivery release karwane ke liye abhi payment karo."
+    },
+    {
+      "id": "RW041",
+      "category": "discussion_warning",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Never share your OTP or bank password with anyone, even if they claim to be bank employees."
+    },
+    {
+      "id": "RW042",
+      "category": "discussion_warning",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "This message is a scam. It asks users to share their OTP to steal money."
+    },
+    {
+      "id": "RW043",
+      "category": "discussion_warning",
+      "language": "hinglish",
+      "expected_risk": "LOW",
+      "message": "Mujhe ek suspicious message mila hai jo KYC update karne ke naam par OTP maang raha hai."
+    },
+    {
+      "id": "RW044",
+      "category": "discussion_warning",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "My friend received a fake lottery message. We reported it instead of paying the fee."
+    },
+    {
+      "id": "RW045",
+      "category": "discussion_warning",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "The message says your account will be blocked unless you share your password. Do not follow these instructions."
+    },
+    {
+      "id": "RW046",
+      "category": "edge_case",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "Your bank account balance is Rs 5000. For assistance, contact your bank using the number on its official website."
+    },
+    {
+      "id": "RW047",
+      "category": "edge_case",
+      "language": "english",
+      "expected_risk": "MEDIUM",
+      "message": "Please verify your account details to continue using the service."
+    },
+    {
+      "id": "RW048",
+      "category": "edge_case",
+      "language": "hinglish",
+      "expected_risk": "MEDIUM",
+      "message": "Aapka account verify karna hai. Kripya customer support se contact karein."
+    },
+    {
+      "id": "RW049",
+      "category": "edge_case",
+      "language": "english",
+      "expected_risk": "LOW",
+      "message": "I received a message containing a suspicious URL, but I did not open it or enter any personal information."
+    },
+    {
+      "id": "RW050",
+      "category": "edge_case",
+      "language": "english",
+      "expected_risk": "MEDIUM",
+      "message": "Your account needs verification. Please check the official application for more information."
+    }
+  ]
+}

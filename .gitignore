@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+storage/evidence/*
+storage/reports/*
+!.gitkeep
+
+# Python testing/cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
