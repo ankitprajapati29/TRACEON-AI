@@ -1721,9 +1721,9 @@ const resetScanner = () => {
                                         <p className="professional-empty">
                                           Status: {String(item.status || "unknown").toUpperCase()}
                                           {item.status === "completed"
-                                            ? ` · Malicious: ${stats.malicious ?? 0} · Suspicious: ${stats.suspicious ?? 0} · Harmless: ${stats.harmless ?? 0} · Undetected: ${stats.undetected ?? 0}`
+                                            ? ` Â· Malicious: ${stats.malicious ?? 0} Â· Suspicious: ${stats.suspicious ?? 0} Â· Harmless: ${stats.harmless ?? 0} Â· Undetected: ${stats.undetected ?? 0}`
                                             : item.error || item.result?.message
-                                              ? ` · ${item.error || item.result.message}`
+                                              ? ` Â· ${item.error || item.result.message}`
                                               : ""}
                                         </p>
                                       </div>
@@ -1824,7 +1824,7 @@ const resetScanner = () => {
                               <div className="apk-view-grid"><details name="apk-view" className="professional-findings apk-view-card mt-4">
                                 <summary className="result-section-label" style={{ cursor: "pointer" }}>
                                   <ShieldCheck size={15} />
-                                  Simple View � Understand This App
+                                  Simple View — Understand This App
                                 </summary>
                               {/* APK INFORMATION */}
                               <div className="professional-findings">
@@ -1901,7 +1901,7 @@ const resetScanner = () => {
                                         <div className="min-w-0">
                                           <strong className="break-all">{permission}</strong>
                                           <p>{explanations[permission] ?? "Declared permission; purpose not explained by the current scanner."}</p>
-                                          <p>Declared � actual usage not verified.</p>
+                                          <p>Declared — actual usage not verified.</p>
                                         </div>
                                       </div>
                                     );
@@ -1916,7 +1916,7 @@ const resetScanner = () => {
                                       <div className="min-w-0">
                                         <strong className="break-all">{String(item.id ?? item.type ?? "Security indicator").replace(/_/g, " ")}</strong>
                                         <p>{item.description ?? "No description available."}</p>
-                                        <p>Severity: {item.severity ?? "UNKNOWN"} � Static indicator; actual behavior not verified.</p>
+                                        <p>Severity: {item.severity ?? "UNKNOWN"} · Static indicator; actual behavior not verified.</p>
                                       </div>
                                     </div>
                                   )) : <p className="professional-empty">No configured indicators detected.</p>}
@@ -1948,7 +1948,7 @@ const resetScanner = () => {
                               <details name="apk-view" className="professional-findings apk-view-card mt-4">
                                 <summary className="result-section-label" style={{ cursor: "pointer" }}>
                                   <FileSearch size={15} />
-                                  Technical View � Complete Scan Evidence
+                                  Technical View — Complete Scan Evidence
                                 </summary>
                                 <p className="professional-empty">
                                   Detailed technical scan results and evidence.
@@ -1971,7 +1971,7 @@ const resetScanner = () => {
                                           <strong className="break-all">{item.id ?? item.type ?? "Security indicator"}</strong>
                                           <p>{item.description ?? "No description available."}</p>
                                           <p className="break-all">
-                                            Severity: {item.severity ?? "UNKNOWN"} · Score: {item.score ?? 0}
+                                            Severity: {item.severity ?? "UNKNOWN"} Â· Score: {item.score ?? 0}
                                           </p>
                                           {item.evidence != null && (
                                             <p className="break-all">
@@ -2074,8 +2074,8 @@ const resetScanner = () => {
                                         <div className="min-w-0">
                                           <strong className="break-all">{component.name ?? "Unnamed component"}</strong>
                                           <p>
-                                            Type: {component.component_type ?? "Unknown"} ·
-                                            Exported: {component.exported ? "Yes" : "No"} ·
+                                            Type: {component.component_type ?? "Unknown"} Â·
+                                            Exported: {component.exported ? "Yes" : "No"} Â·
                                             Intent filters: {component.intent_filter_count ?? 0}
                                           </p>
                                           {component.permission && (
@@ -2178,7 +2178,7 @@ const resetScanner = () => {
 
                                   {warnings.map((warning: string, index: number) => (
                                     <p className="professional-empty" key={`${warning}-${index}`}>
-                                      • {warning}
+                                      â€¢ {warning}
                                     </p>
                                   ))}
 
