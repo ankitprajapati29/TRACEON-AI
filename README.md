@@ -12,6 +12,3 @@ AI-Powered Cross-Channel Cyber Fraud Intelligence & Investigation Platform.
 ## Technology
 React, TypeScript, Tailwind CSS, Python, FastAPI,
 PyTorch, Hugging Face, Whisper, Neo4j, PostgreSQL.
-
-## AI Policy
-Local-first AI. No external AI API dependency.
