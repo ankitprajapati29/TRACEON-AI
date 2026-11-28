@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   Sun,
   UploadCloud,
+  Volume2,
   X,
   Zap,
 } from "lucide-react";
@@ -431,6 +432,9 @@ function App() {
   // Backend states
   const [loading, setLoading] = useState(false);
   const [scanResult, setScanResult] = useState<any>(null);
+  const [voiceLoading, setVoiceLoading] = useState(false);
+  const [voicePlaying, setVoicePlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // VirusTotal states
   const [virusTotalResult, setVirusTotalResult] = useState<any>(null);
@@ -451,6 +455,72 @@ const messageVirusTotalPollingRef = useRef(false);
   )!;
 
   const isFileMode = ["file", "qr", "call"].includes(activeType);
+  const speakAnalysis = async () => {
+    if (!scanResult || voiceLoading) return;
+
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setVoicePlaying(false);
+      return;
+    }
+
+    const level = getRiskLevel(scanResult);
+    const score = getRiskScore(scanResult);
+    const findings = getReasons(scanResult).slice(0, 3);
+    const action = getRecommendation(scanResult, activeType);
+
+    const speechText = [
+      "Welcome to TRACEON AI.",
+      `Your ${activeType} security analysis is complete.`,
+      `Risk level: ${level}.`,
+      score !== null ? `Risk score: ${score} out of 100.` : "",
+      findings.length
+        ? `Detected findings: ${findings.join(". ")}.`
+        : "No specific reasons were returned.",
+      `Recommended action: ${action}`,
+      "Thank you for using TRACEON AI."
+    ].filter(Boolean).join(" ");
+
+    try {
+      setVoiceLoading(true);
+
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/v1/voice/speak",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: speechText, lang: "en" })
+        }
+      );
+
+      if (!response.ok) throw new Error("Voice generation failed.");
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      audioRef.current = audio;
+
+      const cleanup = () => {
+        setVoicePlaying(false);
+        URL.revokeObjectURL(audioUrl);
+        audioRef.current = null;
+      };
+
+      audio.onended = cleanup;
+      audio.onerror = cleanup;
+
+      await audio.play();
+      setVoicePlaying(true);
+
+    } catch (error) {
+      console.error("Voice assistance error:", error);
+      setNotice("Unable to generate voice. Please try again.");
+    } finally {
+      setVoiceLoading(false);
+    }
+  };
 
   const selectType = (type: ScanType) => {
     setActiveType(type);
@@ -1721,9 +1791,9 @@ const resetScanner = () => {
                                         <p className="professional-empty">
                                           Status: {String(item.status || "unknown").toUpperCase()}
                                           {item.status === "completed"
-                                            ? ` Â· Malicious: ${stats.malicious ?? 0} Â· Suspicious: ${stats.suspicious ?? 0} Â· Harmless: ${stats.harmless ?? 0} Â· Undetected: ${stats.undetected ?? 0}`
+                                            ? ` Ã‚Â· Malicious: ${stats.malicious ?? 0} Ã‚Â· Suspicious: ${stats.suspicious ?? 0} Ã‚Â· Harmless: ${stats.harmless ?? 0} Ã‚Â· Undetected: ${stats.undetected ?? 0}`
                                             : item.error || item.result?.message
-                                              ? ` Â· ${item.error || item.result.message}`
+                                              ? ` Ã‚Â· ${item.error || item.result.message}`
                                               : ""}
                                         </p>
                                       </div>
@@ -1824,7 +1894,7 @@ const resetScanner = () => {
                               <div className="apk-view-grid"><details name="apk-view" className="professional-findings apk-view-card mt-4">
                                 <summary className="result-section-label" style={{ cursor: "pointer" }}>
                                   <ShieldCheck size={15} />
-                                  Simple View — Understand This App
+                                  Simple View â€” Understand This App
                                 </summary>
                               {/* APK INFORMATION */}
                               <div className="professional-findings">
@@ -1901,7 +1971,7 @@ const resetScanner = () => {
                                         <div className="min-w-0">
                                           <strong className="break-all">{permission}</strong>
                                           <p>{explanations[permission] ?? "Declared permission; purpose not explained by the current scanner."}</p>
-                                          <p>Declared — actual usage not verified.</p>
+                                          <p>Declared â€” actual usage not verified.</p>
                                         </div>
                                       </div>
                                     );
@@ -1916,7 +1986,7 @@ const resetScanner = () => {
                                       <div className="min-w-0">
                                         <strong className="break-all">{String(item.id ?? item.type ?? "Security indicator").replace(/_/g, " ")}</strong>
                                         <p>{item.description ?? "No description available."}</p>
-                                        <p>Severity: {item.severity ?? "UNKNOWN"} · Static indicator; actual behavior not verified.</p>
+                                        <p>Severity: {item.severity ?? "UNKNOWN"} Â· Static indicator; actual behavior not verified.</p>
                                       </div>
                                     </div>
                                   )) : <p className="professional-empty">No configured indicators detected.</p>}
@@ -1948,7 +2018,7 @@ const resetScanner = () => {
                               <details name="apk-view" className="professional-findings apk-view-card mt-4">
                                 <summary className="result-section-label" style={{ cursor: "pointer" }}>
                                   <FileSearch size={15} />
-                                  Technical View — Complete Scan Evidence
+                                  Technical View â€” Complete Scan Evidence
                                 </summary>
                                 <p className="professional-empty">
                                   Detailed technical scan results and evidence.
@@ -1971,7 +2041,7 @@ const resetScanner = () => {
                                           <strong className="break-all">{item.id ?? item.type ?? "Security indicator"}</strong>
                                           <p>{item.description ?? "No description available."}</p>
                                           <p className="break-all">
-                                            Severity: {item.severity ?? "UNKNOWN"} Â· Score: {item.score ?? 0}
+                                            Severity: {item.severity ?? "UNKNOWN"} Ã‚Â· Score: {item.score ?? 0}
                                           </p>
                                           {item.evidence != null && (
                                             <p className="break-all">
@@ -2074,8 +2144,8 @@ const resetScanner = () => {
                                         <div className="min-w-0">
                                           <strong className="break-all">{component.name ?? "Unnamed component"}</strong>
                                           <p>
-                                            Type: {component.component_type ?? "Unknown"} Â·
-                                            Exported: {component.exported ? "Yes" : "No"} Â·
+                                            Type: {component.component_type ?? "Unknown"} Ã‚Â·
+                                            Exported: {component.exported ? "Yes" : "No"} Ã‚Â·
                                             Intent filters: {component.intent_filter_count ?? 0}
                                           </p>
                                           {component.permission && (
@@ -2178,7 +2248,7 @@ const resetScanner = () => {
 
                                   {warnings.map((warning: string, index: number) => (
                                     <p className="professional-empty" key={`${warning}-${index}`}>
-                                      â€¢ {warning}
+                                      Ã¢â‚¬Â¢ {warning}
                                     </p>
                                   ))}
 
@@ -2408,6 +2478,19 @@ const resetScanner = () => {
 
                       <button
                         className="result-again-button"
+                        onClick={speakAnalysis}
+                        disabled={voiceLoading}
+                      >
+                        <Volume2 size={15} />
+                        {voiceLoading
+                          ? "Generating voice..."
+                          : voicePlaying
+                            ? "Stop voice"
+                            : "Listen to Analysis"}
+                      </button>
+
+                      <button
+                        className="result-again-button"
                         onClick={runCheck}
                         disabled={loading}
                       >
@@ -2565,6 +2648,8 @@ const resetScanner = () => {
 }
 
 export default App;
+
+
 
 
 

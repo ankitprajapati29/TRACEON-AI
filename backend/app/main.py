@@ -2,21 +2,23 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 from urllib.parse import urlparse
+from io import BytesIO
+
 import logging
 import time
 import re
 
 from starlette.concurrency import run_in_threadpool
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel
+from gtts import gTTS
 
 from app.api.v1.router import router as api_router
 from security.url_analyzer.analyzer import analyze_single_url
-
 
 # =====================================================
 # LOGGING
@@ -470,4 +472,70 @@ async def scan_url(request: URLScanRequest):
 # =====================================================
 
 app.include_router(api_router)
+
+
+# =====================================================
+# VOICE ASSISTANCE - GTTS
+# =====================================================
+
+class VoiceRequest(BaseModel):
+    text: str
+    lang: str = "en"
+
+
+def generate_voice(text: str, lang: str) -> BytesIO:
+    audio_buffer = BytesIO()
+
+    tts = gTTS(text=text, lang=lang)
+    tts.write_to_fp(audio_buffer)
+
+    audio_buffer.seek(0)
+    return audio_buffer
+
+
+@app.post("/api/v1/voice/speak", tags=["Voice Assistance"])
+async def speak_text(request: VoiceRequest):
+
+    text = request.text.strip()
+    lang = request.lang.lower().strip()
+
+    if not text:
+        raise HTTPException(
+            status_code=400,
+            detail="Text cannot be empty."
+        )
+
+    if len(text) > 3000:
+        raise HTTPException(
+            status_code=400,
+            detail="Text must not exceed 3000 characters."
+        )
+
+    if lang not in ["en", "hi"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Supported languages: English (en), Hindi (hi)."
+        )
+
+    try:
+        audio_buffer = await run_in_threadpool(
+            generate_voice, text, lang
+        )
+
+        return StreamingResponse(
+            audio_buffer,
+            media_type="audio/mpeg",
+            headers={
+                "Content-Disposition": "inline; filename=traceon-voice.mp3"
+            }
+        )
+
+    except Exception:
+        logger.exception("Voice generation failed")
+
+        raise HTTPException(
+            status_code=502,
+            detail="Voice generation failed. Please try again."
+        )
+
 

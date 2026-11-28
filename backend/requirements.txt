@@ -28,3 +28,4 @@ bcrypt
 python-jose[cryptography]
 
  androguard==4.1.4
+ gTTS
