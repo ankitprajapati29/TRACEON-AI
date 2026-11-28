@@ -486,7 +486,7 @@ const messageVirusTotalPollingRef = useRef(false);
       setVoiceLoading(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/v1/voice/speak",
+        "https://traceon-ai-api-8byt.onrender.com/api/v1/voice/speak",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -2648,6 +2648,7 @@ const resetScanner = () => {
 }
 
 export default App;
+
 
 
 
